@@ -70,6 +70,9 @@ const flipCard = document.getElementById("flip-card");
 const params = new URLSearchParams(window.location.search);
 const collectionId = params.get("id");
 
+// WebSocket
+const socket = io();
+
 let cards = [];
 let currentIndex = 0;
 let done = 0;
@@ -213,6 +216,12 @@ function finishTest() {
   const accuracy =
     done > 0 ? Math.round((correct / done) * 100) : 0;
 
+  // Notify other connected users
+  socket.emit("study:finish", {
+    accuracy,
+    collectionTitle: testTitle.textContent,
+  });
+
   statTotal.textContent = total;
   statDone.textContent = done;
   statSkipped.textContent = skipped;
@@ -294,7 +303,10 @@ flipCard.addEventListener("click", () => {
 
 // Keyboard support
 document.addEventListener("keydown", (event) => {
-  if (event.code === "Space" && !testStage.classList.contains("hidden")) {
+  if (
+    event.code === "Space" &&
+    !testStage.classList.contains("hidden")
+  ) {
     event.preventDefault();
 
     if (!isRevealed) {

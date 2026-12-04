@@ -1,26 +1,51 @@
+
 <!doctype html>
 <html lang="en" data-theme="ulm">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Test — Flashcards</title>
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
     <link href="/css/theme.css" rel="stylesheet" type="text/css" />
   </head>
+
   <body class="min-h-screen bg-base-200 text-base-content">
     <nav id="app-navbar"></nav>
 
     <main class="max-w-3xl mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-6">
       <header class="space-y-3 pb-4 border-b border-base-300">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h1 id="test-title" class="font-display text-2xl sm:text-3xl font-bold">Loading...</h1>
+          <h1
+            id="test-title"
+            class="font-display text-2xl sm:text-3xl font-bold"
+          >
+            Loading...
+          </h1>
+
           <div class="flex flex-wrap items-center gap-2 font-mono-tabular">
-            <span id="test-progress" class="badge bg-secondary text-base-content border-base-300 font-medium"></span>
-            <span id="live-done" class="badge badge-success font-medium">Done: 0</span>
-            <span id="live-skipped" class="badge badge-warning font-medium">Skipped: 0</span>
+            <span
+              id="test-progress"
+              class="badge bg-secondary text-base-content border-base-300 font-medium"
+            ></span>
+
+            <span id="live-done" class="badge badge-success font-medium">
+              Done: 0
+            </span>
+
+            <span id="live-skipped" class="badge badge-warning font-medium">
+              Skipped: 0
+            </span>
           </div>
         </div>
+
         <progress
           id="test-progress-bar"
           class="progress progress-primary w-full h-1.5 bg-base-300"
@@ -33,15 +58,25 @@
 
       <section id="test-stage" class="space-y-6 hidden">
         <div class="flip-scene">
-          <div id="flip-card" class="flip-card" title="Click or press Space to reveal">
-            <div class="flip-face primer-card p-6 sm:p-10 flex flex-col items-center justify-center text-center gap-5">
-              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm bg-secondary text-base-content/75">
+          <div
+            id="flip-card"
+            class="flip-card"
+            title="Click or press Space to reveal"
+          >
+            <div
+              class="flip-face primer-card p-6 sm:p-10 flex flex-col items-center justify-center text-center gap-5"
+            >
+              <span
+                class="font-mono-tabular text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm bg-secondary text-base-content/75"
+              >
                 Front · Question
               </span>
+
               <p
                 id="card-front-text"
                 class="text-xl sm:text-2xl font-medium leading-relaxed whitespace-pre-wrap break-words max-w-[60ch]"
               ></p>
+
               <img
                 id="card-front-img"
                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -50,23 +85,20 @@
               />
             </div>
 
-            <div class="flip-face flip-face-back primer-card p-6 sm:p-10 flex flex-col items-center justify-center text-center gap-5">
-              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm bg-primary text-primary-content">
+            <div
+              class="flip-face flip-face-back primer-card p-6 sm:p-10 flex flex-col items-center justify-center text-center gap-5"
+            >
+              <span
+                class="font-mono-tabular text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm bg-primary text-primary-content"
+              >
                 Back · Answer
               </span>
+
               <p
                 id="card-back-text"
                 class="text-xl sm:text-2xl font-medium leading-relaxed whitespace-pre-wrap break-words max-w-[60ch]"
-              >
-              ajklsdhfkashdflkjashdf
-              ajklsdhfkashdflkjashdf
-              ajklsdhfkashdflkjashdf
-              ajklsdhfkashdflkjashdf
-              ajklsdhfkashdflkjashdf
-              ajklsdhfkashdflkjashdf
-              ajklsdhfkashdflkjashdf
-                ajklsdhfkashdflkjashdf
-            </p>
+              ></p>
+
               <img
                 id="card-back-img"
                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
@@ -85,12 +117,20 @@
           >
             Skip
           </button>
-          <button id="reveal-btn" type="button" class="btn btn-primary font-semibold px-6">
+
+          <button
+            id="reveal-btn"
+            type="button"
+            class="btn btn-primary font-semibold px-6"
+          >
             Reveal Answer
           </button>
         </div>
 
-        <div id="post-flip-controls" class="flex flex-wrap justify-center gap-3 hidden">
+        <div
+          id="post-flip-controls"
+          class="flex flex-wrap justify-center gap-3 hidden"
+        >
           <button
             id="flip-toggle-btn"
             type="button"
@@ -98,10 +138,20 @@
           >
             Flip Card
           </button>
-          <button id="missed-btn" type="button" class="btn btn-error font-semibold px-6">
+
+          <button
+            id="missed-btn"
+            type="button"
+            class="btn btn-error font-semibold px-6"
+          >
             Missed
           </button>
-          <button id="got-it-btn" type="button" class="btn btn-success font-semibold px-6">
+
+          <button
+            id="got-it-btn"
+            type="button"
+            class="btn btn-success font-semibold px-6"
+          >
             Got It
           </button>
         </div>
@@ -110,33 +160,62 @@
       <section id="test-summary" class="primer-card primer-card-padded hidden">
         <div class="flex flex-col items-center text-center gap-6">
           <div class="space-y-1">
-            <h2 class="font-display text-2xl sm:text-3xl font-bold">Test Complete</h2>
-            <p class="text-sm text-base-content/65">Session breakdown for this deck</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">
+              Test Complete
+            </h2>
+
+            <p class="text-sm text-base-content/65">
+              Session breakdown for this deck
+            </p>
           </div>
 
-          <div class="stats stats-vertical sm:stats-horizontal border border-base-300 bg-base-200/60 w-full font-mono-tabular">
+          <div
+            class="stats stats-vertical sm:stats-horizontal border border-base-300 bg-base-200/60 w-full font-mono-tabular"
+          >
             <div class="stat">
-              <div class="stat-title text-xs uppercase tracking-wider">Total Cards</div>
+              <div class="stat-title text-xs uppercase tracking-wider">
+                Total Cards
+              </div>
               <div id="stat-total" class="stat-value text-2xl">0</div>
             </div>
+
             <div class="stat">
-              <div class="stat-title text-xs uppercase tracking-wider">Done</div>
-              <div id="stat-done" class="stat-value text-2xl text-success">0</div>
+              <div class="stat-title text-xs uppercase tracking-wider">
+                Done
+              </div>
+              <div id="stat-done" class="stat-value text-2xl text-success">
+                0
+              </div>
             </div>
+
             <div class="stat">
-              <div class="stat-title text-xs uppercase tracking-wider">Skipped</div>
-              <div id="stat-skipped" class="stat-value text-2xl text-warning">0</div>
+              <div class="stat-title text-xs uppercase tracking-wider">
+                Skipped
+              </div>
+              <div id="stat-skipped" class="stat-value text-2xl text-warning">
+                0
+              </div>
             </div>
+
             <div class="stat">
-              <div class="stat-title text-xs uppercase tracking-wider">Accuracy</div>
-              <div id="stat-accuracy" class="stat-value text-2xl text-primary">0%</div>
+              <div class="stat-title text-xs uppercase tracking-wider">
+                Accuracy
+              </div>
+              <div id="stat-accuracy" class="stat-value text-2xl text-primary">
+                0%
+              </div>
             </div>
           </div>
 
           <div class="flex flex-wrap justify-center gap-3 pt-2">
-            <button id="retake-btn" type="button" class="btn btn-primary font-semibold">
+            <button
+              id="retake-btn"
+              type="button"
+              class="btn btn-primary font-semibold"
+            >
               Retake Test (Shuffled)
             </button>
+
             <a
               id="back-collection-btn"
               href="#"
@@ -151,5 +230,6 @@
 
     <script src="/socket.io/socket.io.js"></script>
     <script type="module" src="/js/client/test.js"></script>
+    <script type="module" src="/js/client/navbar.js"></script>
   </body>
 </html>
