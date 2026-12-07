@@ -1,30 +1,22 @@
-import type { ErrorRequestHandler } from "express";
+import { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
 
-import { ApplicationError } from "../lib/errors.js";
+class AppError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
 
-export const errorHandler: ErrorRequestHandler = (
-  error,
-  req,
-  res,
-  next
-) => {
-  if (error instanceof ApplicationError) {
-    return res.status(error.statusCode).json({
-      error: error.message,
-    });
+export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+  if (err instanceof ZodError) {
+    res.status(400).json({ issues: err.issues });
+    return;
   }
 
-  if (error instanceof ZodError) {
-    return res.status(422).json({
-      error: "Validation failed",
-      details: error.flatten(),
-    });
+  if (err instanceof AppError) {
+    res.status(err.status).json({ error: err.message });
+    return;
   }
 
-  console.error(error);
-
-  return res.status(500).json({
-    error: "Internal server error",
-  });
+  res.status(500).json({ error: "Internal server error" });
 };

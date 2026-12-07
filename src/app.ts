@@ -1,7 +1,7 @@
 import express from "express";
 import path from "node:path";
 import cookieParser from "cookie-parser";
-
+import { RequestHandler } from "express";
 import authRouter from "./routes/auth.routes.js";
 import { collectionsRouter } from "./routes/collections.routes.js";
 import { flashcardsRouter } from "./routes/flashcards.routes.js";
@@ -14,6 +14,14 @@ app.use(express.json());
 
 
 app.use(cookieParser());
+
+
+
+const healthCheck: RequestHandler = (req, res) => {
+  res.json({ ok: true, time: Date.now() });
+};
+
+app.get("/health", healthCheck);
 
 
 app.use(express.static(path.resolve(process.cwd(), "public")));
@@ -31,4 +39,7 @@ app.use("/api/collections", flashcardsRouter);
 
 app.use(errorHandler);
 
+
+
+export const createApp = () => app;
 export default app;
